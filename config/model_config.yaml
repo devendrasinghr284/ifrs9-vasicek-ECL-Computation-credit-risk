@@ -1,0 +1,117 @@
+project:
+  name: "IFRS 9 ECL Vasicek Retail Risk Engine"
+  reporting_date: "2026-12-31"
+  random_seed: 42
+  historical_quarters: 40          # 10 years of quarterly macro + default rate history (2017Q1 - 2026Q4)
+  forecast_horizon_quarters: 20    # 5-year quarterly forward-looking macro scenarios (2027Q1 - 2031Q4)
+  max_projection_months: 60
+
+scenarios:
+  base:
+    label: "Base Case"
+    weight: 0.50
+  upside:
+    label: "Optimistic / Upside"
+    weight: 0.25
+  downside:
+    label: "Pessimistic / Downside"
+    weight: 0.25
+
+sicr_rules:
+  stage3_dpd_threshold: 90                 # IFRS 9 90+ DPD backstop
+  stage2_dpd_threshold: 30                 # IFRS 9 30+ DPD rebuttable presumption
+  pd_relative_multiplier_threshold: 2.0    # Reporting PIT PD >= 2.0x Origination PIT PD triggers Stage 2
+  pd_absolute_increase_bps: 50.0           # Materiality guard: +50 bps (0.0050) minimum PD increase
+  rating_notch_downgrade_threshold: 2      # >= 2 notch deterioration triggers Stage 2
+
+product_lines:
+  security_based_lending:
+    display_name: "Security-Based Lending"
+    portfolio_size: 2500
+    basel_asset_class: "retail_secured_sbl"
+    basel_irb_rho_mode: "other_retail"     # Compared against empirical Vasicek rho
+    macro_features:
+      - "gdp_growth_yoy"
+      - "equity_market_return_yoy"
+      - "policy_interest_rate"
+      - "unemployment_rate_chg"
+    collateral_haircuts:
+      sovereign_bonds: 0.05
+      investment_grade_bonds: 0.12
+      blue_chip_equities: 0.25
+      mutual_funds_etfs: 0.20
+      gold_term_deposits: 0.08
+    lgd_params:
+      liquidation_cost_rate: 0.03
+      recovery_lag_years: 0.50
+      unsecured_residual_recovery: 0.15
+      lgd_floor: 0.02
+      collateral_macro_beta: 0.18          # Sensitivity of collateral market value to systematic factor Z
+    ead_params:
+      revolving_ccf: 0.65                  # Margin credit line drawdown conversion on stress/default
+      accrued_interest_months: 1.5
+    basel_sa_risk_weight_v1: 0.50          # Basel I proxy (50%-100% depending on collateral/mortgage)
+    basel_sa_risk_weight_v3: 0.35          # Basel III revised SA credit risk mitigation / LTV-sensitive proxy
+
+  microfinance:
+    display_name: "Microfinance"
+    portfolio_size: 4500
+    basel_asset_class: "other_retail"
+    basel_irb_rho_mode: "other_retail"
+    macro_features:
+      - "gdp_growth_yoy"
+      - "cpi_inflation_yoy"
+      - "unemployment_rate_chg"
+      - "policy_interest_rate"
+    lgd_params:
+      base_cure_rate: 0.22
+      base_recovery_rate: 0.32
+      workout_cost_rate: 0.08
+      recovery_lag_years: 0.75
+      lgd_floor: 0.25
+      frye_jacobs_beta: 0.28               # Macro cyclicality in cure & recovery
+    ead_params:
+      revolving_ccf: 0.85
+      accrued_interest_months: 1.0
+    basel_sa_risk_weight_v1: 1.00          # Basel I 100% standard retail/unsecured
+    basel_sa_risk_weight_v3: 0.75          # Basel III regulatory retail 75%
+
+  consumer_finance:
+    display_name: "Consumer Finance"
+    portfolio_size: 4000
+    basel_asset_class: "other_retail_qrre_mix"
+    basel_irb_rho_mode: "qrre"             # Qualifying Revolving / Unsecured Personal mix
+    macro_features:
+      - "gdp_growth_yoy"
+      - "unemployment_rate_chg"
+      - "policy_interest_rate"
+      - "cpi_inflation_yoy"
+    lgd_params:
+      base_cure_rate: 0.18
+      base_recovery_rate: 0.38
+      workout_cost_rate: 0.06
+      recovery_lag_years: 1.00
+      lgd_floor: 0.20
+      frye_jacobs_beta: 0.24
+    ead_params:
+      revolving_ccf: 0.75                  # Credit cards / personal lines CCF
+      accrued_interest_months: 1.5
+    basel_sa_risk_weight_v1: 1.00
+    basel_sa_risk_weight_v3: 0.75
+
+basel_capital_params:
+  assumed_cet1_capital_ratio_start: 0.135
+  assumed_tier2_excess_cap_sa_rwa: 0.0125   # Basel General Provision Tier 2 cap = 1.25% of Credit RWA
+  assumed_tier2_excess_cap_irb_rwa: 0.0060  # Basel II/III IRB excess provision Tier 2 cap = 0.60% of IRB RWA
+  basel_1_min_total_ratio: 0.08
+  basel_2_min_total_ratio: 0.08
+  basel_3_min_cet1_ratio: 0.045
+  basel_3_ccb_ratio: 0.025                  # Capital Conservation Buffer
+  basel_3_ccyb_ratio: 0.010                 # Assumed Countercyclical Capital Buffer (1.0%)
+  basel_3_output_floor: 0.725               # Basel III finalisation (d424) 72.5% output floor
+  bcbs_d401_transitional_schedule:
+    year_1: 0.95
+    year_2: 0.85
+    year_3: 0.70
+    year_4: 0.50
+    year_5: 0.25

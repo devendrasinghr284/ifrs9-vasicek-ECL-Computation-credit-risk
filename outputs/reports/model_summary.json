@@ -1,0 +1,508 @@
+{
+  "ttc_pd_validation": {
+    "consumer_finance": {
+      "product_line": "consumer_finance",
+      "n_train": 4500,
+      "n_val": 1500,
+      "val_auc": 0.7692,
+      "val_gini": 0.5384,
+      "val_ks": 0.4492,
+      "val_brier": 0.03729,
+      "sample_default_rate": 0.0405,
+      "long_run_anchor_pd": 0.03088,
+      "calibration_shift_logit": -0.2842,
+      "grade_summary": [
+        {
+          "rating_grade": "R1",
+          "count": 369,
+          "mean_ttc_pd": 0.005241694654157426,
+          "observed_dr": 0.008130081300813009
+        },
+        {
+          "rating_grade": "R2",
+          "count": 1243,
+          "mean_ttc_pd": 0.011133583020016337,
+          "observed_dr": 0.007240547063555913
+        },
+        {
+          "rating_grade": "R3",
+          "count": 1888,
+          "mean_ttc_pd": 0.019726291824836737,
+          "observed_dr": 0.03125
+        },
+        {
+          "rating_grade": "R4",
+          "count": 1607,
+          "mean_ttc_pd": 0.035791975361476394,
+          "observed_dr": 0.04853764779091475
+        },
+        {
+          "rating_grade": "R5",
+          "count": 744,
+          "mean_ttc_pd": 0.07100198956000002,
+          "observed_dr": 0.08333333333333333
+        },
+        {
+          "rating_grade": "R6",
+          "count": 149,
+          "mean_ttc_pd": 0.14710937835510918,
+          "observed_dr": 0.21476510067114093
+        }
+      ]
+    },
+    "microfinance": {
+      "product_line": "microfinance",
+      "n_train": 5062,
+      "n_val": 1688,
+      "val_auc": 0.796,
+      "val_gini": 0.5921,
+      "val_ks": 0.4551,
+      "val_brier": 0.07774,
+      "sample_default_rate": 0.10074,
+      "long_run_anchor_pd": 0.04804,
+      "calibration_shift_logit": -0.875,
+      "grade_summary": [
+        {
+          "rating_grade": "R1",
+          "count": 18,
+          "mean_ttc_pd": 0.0030439772893281624,
+          "observed_dr": 0.0
+        },
+        {
+          "rating_grade": "R2",
+          "count": 209,
+          "mean_ttc_pd": 0.006008270000710603,
+          "observed_dr": 0.014354066985645933
+        },
+        {
+          "rating_grade": "R3",
+          "count": 983,
+          "mean_ttc_pd": 0.011154792303221913,
+          "observed_dr": 0.0254323499491353
+        },
+        {
+          "rating_grade": "R4",
+          "count": 2080,
+          "mean_ttc_pd": 0.021983708482650556,
+          "observed_dr": 0.05144230769230769
+        },
+        {
+          "rating_grade": "R5",
+          "count": 2264,
+          "mean_ttc_pd": 0.052035285026233086,
+          "observed_dr": 0.11439929328621908
+        },
+        {
+          "rating_grade": "R6",
+          "count": 1196,
+          "mean_ttc_pd": 0.12415581747597959,
+          "observed_dr": 0.2391304347826087
+        }
+      ]
+    },
+    "security_based_lending": {
+      "product_line": "security_based_lending",
+      "n_train": 3000,
+      "n_val": 1000,
+      "val_auc": 0.7197,
+      "val_gini": 0.4393,
+      "val_ks": 0.5007,
+      "val_brier": 0.00604,
+      "sample_default_rate": 0.00575,
+      "long_run_anchor_pd": 0.0144,
+      "calibration_shift_logit": 1.0027,
+      "grade_summary": [
+        {
+          "rating_grade": "R1",
+          "count": 1065,
+          "mean_ttc_pd": 0.0029830985776327624,
+          "observed_dr": 0.0009389671361502347
+        },
+        {
+          "rating_grade": "R2",
+          "count": 1620,
+          "mean_ttc_pd": 0.008640797565604685,
+          "observed_dr": 0.003703703703703704
+        },
+        {
+          "rating_grade": "R3",
+          "count": 969,
+          "mean_ttc_pd": 0.020942654385797975,
+          "observed_dr": 0.008255933952528379
+        },
+        {
+          "rating_grade": "R4",
+          "count": 301,
+          "mean_ttc_pd": 0.05050798115950331,
+          "observed_dr": 0.016611295681063124
+        },
+        {
+          "rating_grade": "R5",
+          "count": 44,
+          "mean_ttc_pd": 0.10775951125939075,
+          "observed_dr": 0.06818181818181818
+        },
+        {
+          "rating_grade": "R6",
+          "count": 1,
+          "mean_ttc_pd": 0.20568785603428813,
+          "observed_dr": 0.0
+        }
+      ]
+    }
+  },
+  "vasicek_macro_diagnostics": {
+    "security_based_lending": {
+      "product_line": "security_based_lending",
+      "long_run_pd_annual": 0.0144,
+      "long_run_pd_quarterly": 0.00373,
+      "rho_vasicek_mle": 0.15927,
+      "rho_basel_irb_benchmark": 0.10854,
+      "r_squared": 0.8072,
+      "adj_r_squared": 0.7851,
+      "rmse_z": 0.4336,
+      "durbin_watson": 2.2153,
+      "coefficients": {
+        "const": {
+          "std_coef": 0.1096,
+          "p_value": 0.14364
+        },
+        "gdp_growth_yoy": {
+          "std_coef": 0.3235,
+          "p_value": 0.21143
+        },
+        "equity_market_return_yoy": {
+          "std_coef": 0.2761,
+          "p_value": 0.30948
+        },
+        "policy_interest_rate": {
+          "std_coef": -0.1248,
+          "p_value": 0.22152
+        },
+        "unemployment_rate_chg": {
+          "std_coef": -0.4116,
+          "p_value": 0.00038
+        }
+      }
+    },
+    "microfinance": {
+      "product_line": "microfinance",
+      "long_run_pd_annual": 0.04804,
+      "long_run_pd_quarterly": 0.01238,
+      "rho_vasicek_mle": 0.06134,
+      "rho_basel_irb_benchmark": 0.05419,
+      "r_squared": 0.7932,
+      "adj_r_squared": 0.7696,
+      "rmse_z": 0.449,
+      "durbin_watson": 2.2934,
+      "coefficients": {
+        "const": {
+          "std_coef": 0.0123,
+          "p_value": 0.87214
+        },
+        "gdp_growth_yoy": {
+          "std_coef": 0.4676,
+          "p_value": 3e-05
+        },
+        "cpi_inflation_yoy": {
+          "std_coef": -0.4547,
+          "p_value": 0.00073
+        },
+        "unemployment_rate_chg": {
+          "std_coef": -0.4181,
+          "p_value": 6e-05
+        },
+        "policy_interest_rate": {
+          "std_coef": -0.1876,
+          "p_value": 0.14103
+        }
+      }
+    },
+    "consumer_finance": {
+      "product_line": "consumer_finance",
+      "long_run_pd_annual": 0.03088,
+      "long_run_pd_quarterly": 0.00801,
+      "rho_vasicek_mle": 0.09916,
+      "rho_basel_irb_benchmark": 0.04,
+      "r_squared": 0.9008,
+      "adj_r_squared": 0.8895,
+      "rmse_z": 0.311,
+      "durbin_watson": 2.1582,
+      "coefficients": {
+        "const": {
+          "std_coef": 0.0501,
+          "p_value": 0.34666
+        },
+        "gdp_growth_yoy": {
+          "std_coef": 0.5655,
+          "p_value": 0.0
+        },
+        "unemployment_rate_chg": {
+          "std_coef": -0.4836,
+          "p_value": 0.0
+        },
+        "policy_interest_rate": {
+          "std_coef": -0.1416,
+          "p_value": 0.10969
+        },
+        "cpi_inflation_yoy": {
+          "std_coef": -0.358,
+          "p_value": 0.00017
+        }
+      }
+    }
+  },
+  "ifrs9_ecl_summary": {
+    "total_loans": 11000,
+    "total_drawn_balance": 125088813.87,
+    "total_ead_initial": 143227806.81,
+    "total_ecl_weighted": 2122568.54,
+    "portfolio_ecl_coverage_ead_pct": 1.482,
+    "scenario_totals": {
+      "base": 1260803.26,
+      "upside": 945869.23,
+      "downside": 5022798.94
+    },
+    "stage_totals": {
+      "stage_1": {
+        "count": 8141,
+        "ecl": 683941.79,
+        "ead": 101729489.59
+      },
+      "stage_2": {
+        "count": 2599,
+        "ecl": 715425.88,
+        "ead": 38439988.65
+      },
+      "stage_3": {
+        "count": 260,
+        "ecl": 723200.87,
+        "ead": 3058328.57
+      }
+    },
+    "by_product": [
+      {
+        "product_line": "consumer_finance",
+        "loan_count": 4000,
+        "drawn_balance": 30524883.94,
+        "ead_initial": 35357709.21,
+        "mean_ttc_pd": 0.0427682955,
+        "mean_pit_pd_12m": 0.05129912825,
+        "mean_lgd_pit": 0.57652705,
+        "mean_eir": 0.16492506750000002,
+        "ecl_base": 814781.02,
+        "ecl_upside": 619922.5,
+        "ecl_downside": 3093142.42,
+        "ecl_ifrs9_weighted": 1335656.84,
+        "sicr_ecl_uplift": 64000.55,
+        "coverage_ratio_ead_pct": 3.7775547959488414
+      },
+      {
+        "product_line": "microfinance",
+        "loan_count": 4500,
+        "drawn_balance": 6743652.11,
+        "ead_initial": 6850744.18,
+        "mean_ttc_pd": 0.07265376844444445,
+        "mean_pit_pd_12m": 0.07953961222222222,
+        "mean_lgd_pit": 0.5719942444444445,
+        "mean_eir": 0.21309014222222222,
+        "ecl_base": 166907.33,
+        "ecl_upside": 129117.45,
+        "ecl_downside": 593958.05,
+        "ecl_ifrs9_weighted": 264222.39,
+        "sicr_ecl_uplift": 2006.6000000000001,
+        "coverage_ratio_ead_pct": 3.8568421628028156
+      },
+      {
+        "product_line": "security_based_lending",
+        "loan_count": 2500,
+        "drawn_balance": 87820277.82,
+        "ead_initial": 101019353.42,
+        "mean_ttc_pd": 0.0364414652,
+        "mean_pit_pd_12m": 0.035952088,
+        "mean_lgd_pit": 0.08090188,
+        "mean_eir": 0.083447988,
+        "ecl_base": 279114.91,
+        "ecl_upside": 196829.28,
+        "ecl_downside": 1335698.47,
+        "ecl_ifrs9_weighted": 522689.31,
+        "sicr_ecl_uplift": 28847.38,
+        "coverage_ratio_ead_pct": 0.5174150222748476
+      }
+    ],
+    "by_stage": [
+      {
+        "product_line": "consumer_finance",
+        "ifrs9_stage": 1,
+        "loan_count": 2318,
+        "drawn_balance": 17366034.38,
+        "ead_initial": 19613209.03,
+        "ecl_ifrs9_weighted": 431863.71,
+        "coverage_ratio_ead_pct": 2.201902347236647
+      },
+      {
+        "product_line": "consumer_finance",
+        "ifrs9_stage": 2,
+        "loan_count": 1585,
+        "drawn_balance": 12406265.86,
+        "ead_initial": 14991916.48,
+        "ecl_ifrs9_weighted": 438648.8,
+        "coverage_ratio_ead_pct": 2.9259021058793944
+      },
+      {
+        "product_line": "consumer_finance",
+        "ifrs9_stage": 3,
+        "loan_count": 97,
+        "drawn_balance": 752583.7,
+        "ead_initial": 752583.7,
+        "ecl_ifrs9_weighted": 465144.33,
+        "coverage_ratio_ead_pct": 61.806325329661014
+      },
+      {
+        "product_line": "microfinance",
+        "ifrs9_stage": 1,
+        "loan_count": 3862,
+        "drawn_balance": 5788706.26,
+        "ead_initial": 5882827.59,
+        "ecl_ifrs9_weighted": 120072.15,
+        "coverage_ratio_ead_pct": 2.0410618561065124
+      },
+      {
+        "product_line": "microfinance",
+        "ifrs9_stage": 2,
+        "loan_count": 544,
+        "drawn_balance": 801478.87,
+        "ead_initial": 814449.61,
+        "ecl_ifrs9_weighted": 57552.83,
+        "coverage_ratio_ead_pct": 7.066469096841976
+      },
+      {
+        "product_line": "microfinance",
+        "ifrs9_stage": 3,
+        "loan_count": 94,
+        "drawn_balance": 153466.98,
+        "ead_initial": 153466.98,
+        "ecl_ifrs9_weighted": 86597.41,
+        "coverage_ratio_ead_pct": 56.42738913608647
+      },
+      {
+        "product_line": "security_based_lending",
+        "ifrs9_stage": 1,
+        "loan_count": 1961,
+        "drawn_balance": 67048284.69,
+        "ead_initial": 76233452.97,
+        "ecl_ifrs9_weighted": 132005.93,
+        "coverage_ratio_ead_pct": 0.17316010866246348
+      },
+      {
+        "product_line": "security_based_lending",
+        "ifrs9_stage": 2,
+        "loan_count": 470,
+        "drawn_balance": 18619715.24,
+        "ead_initial": 22633622.56,
+        "ecl_ifrs9_weighted": 219224.25,
+        "coverage_ratio_ead_pct": 0.9685778289306245
+      },
+      {
+        "product_line": "security_based_lending",
+        "ifrs9_stage": 3,
+        "loan_count": 69,
+        "drawn_balance": 2152277.89,
+        "ead_initial": 2152277.89,
+        "ecl_ifrs9_weighted": 171459.13,
+        "coverage_ratio_ead_pct": 7.96640298154064
+      }
+    ]
+  },
+  "basel_regulatory_bridge": {
+    "rwa_comparison": {
+      "basel_1_rwa": 92080658.8,
+      "basel_2_irb_rwa": 51183420.69,
+      "basel_3_revised_sa_rwa": 57660236.86,
+      "basel_3_output_floor_72_5_rwa": 41803671.73,
+      "basel_3_binding_rwa": 51183420.69,
+      "output_floor_binding": false
+    },
+    "capital_requirements": {
+      "basel_1_min_total_capital_8pct": 7366452.7,
+      "basel_2_irb_min_total_capital_8pct": 4094673.65,
+      "basel_3_cet1_plus_buffers_8pct": 4094673.65,
+      "basel_3_total_capital_incl_buffers_11_5pct": 5886093.38
+    },
+    "ifrs9_vs_basel_provisions": {
+      "ifrs9_total_ecl": 2122568.54,
+      "ifrs9_stage1_2_general_proxy": 1399367.67,
+      "ifrs9_stage3_specific_proxy": 723200.87,
+      "basel_2_irb_1yr_el": 2685060.08,
+      "irb_el_shortfall_deducted_from_cet1": 562491.54,
+      "irb_el_excess": 0.0,
+      "irb_tier2_excess_eligible": 0.0,
+      "sa_tier2_general_prov_eligible": 720752.96
+    },
+    "bcbs_d401_cet1_impact": {
+      "starting_pre_ifrs9_cet1_ratio_pct": 13.5,
+      "fully_loaded_sa_cet1_ratio_pct": 10.766,
+      "fully_loaded_irb_cet1_ratio_pct": 13.5,
+      "day1_incremental_ecl_stage1_2": 1399367.67,
+      "transitional_schedule": {
+        "year_1": {
+          "phase_in_factor": 0.95,
+          "sa_cet1_ratio_pct": 13.363,
+          "irb_cet1_ratio_pct": 13.5
+        },
+        "year_2": {
+          "phase_in_factor": 0.85,
+          "sa_cet1_ratio_pct": 13.09,
+          "irb_cet1_ratio_pct": 13.5
+        },
+        "year_3": {
+          "phase_in_factor": 0.7,
+          "sa_cet1_ratio_pct": 12.68,
+          "irb_cet1_ratio_pct": 13.5
+        },
+        "year_4": {
+          "phase_in_factor": 0.5,
+          "sa_cet1_ratio_pct": 12.133,
+          "irb_cet1_ratio_pct": 13.5
+        },
+        "year_5": {
+          "phase_in_factor": 0.25,
+          "sa_cet1_ratio_pct": 11.449,
+          "irb_cet1_ratio_pct": 13.5
+        }
+      }
+    },
+    "by_product": [
+      {
+        "product_line": "consumer_finance",
+        "ead_initial": 35357709.21,
+        "rwa_basel_1": 34892564.88,
+        "rwa_basel_2_irb": 23018393.26,
+        "rwa_basel_3_sa": 23840120.34,
+        "el_basel_irb": 1458900.0,
+        "ecl_ifrs9_weighted": 1335656.84,
+        "el_minus_ecl_gap": 123243.15999999992
+      },
+      {
+        "product_line": "microfinance",
+        "ead_initial": 6850744.18,
+        "rwa_basel_1": 6764146.77,
+        "rwa_basel_2_irb": 8234250.38,
+        "rwa_basel_3_sa": 5089827.34,
+        "el_basel_irb": 446763.33,
+        "ecl_ifrs9_weighted": 264222.39,
+        "el_minus_ecl_gap": 182540.94
+      },
+      {
+        "product_line": "security_based_lending",
+        "ead_initial": 101019353.42,
+        "rwa_basel_1": 50423947.0,
+        "rwa_basel_2_irb": 19930777.02,
+        "rwa_basel_3_sa": 28730288.84,
+        "el_basel_irb": 779397.23,
+        "ecl_ifrs9_weighted": 522689.31,
+        "el_minus_ecl_gap": 256707.91999999998
+      }
+    ]
+  }
+}
