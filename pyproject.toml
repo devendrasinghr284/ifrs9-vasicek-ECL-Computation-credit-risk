@@ -1,0 +1,20 @@
+[project]
+name = "ifrs9-ecl-vasicek-retail"
+version = "1.0.0"
+description = "End-to-end IFRS 9 Expected Credit Loss (ECL) prediction engine using TTC PD, Vasicek macroeconomic PIT PD, LGD, EAD, EIR discounting, and Basel I/II/III regulatory reconciliation for Security-Based Lending, Microfinance, and Consumer Finance."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scipy>=1.12.0",
+    "scikit-learn>=1.4.0",
+    "statsmodels>=0.14.1",
+    "pyyaml>=6.0.1",
+    "matplotlib>=3.8.0",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

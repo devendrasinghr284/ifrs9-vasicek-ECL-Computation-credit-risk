@@ -1,0 +1,20 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local tool caches
+.pytest_cache/
+.mplconfig/
+.ruff_cache/
+.mypy_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional large downloaded PDFs (users can fetch via script)
+regulatory_papers/official_pdfs/*.pdf
